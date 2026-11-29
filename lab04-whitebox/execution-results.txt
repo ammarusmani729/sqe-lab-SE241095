@@ -1,0 +1,17 @@
+Muhammad Ammar Usmani | SE241095 | Lab 04
+
+> java ResultChecker.java 80 74
+Not eligible
+Pass
+
+> java ResultChecker.java 80 75
+Distinction
+Pass
+
+> java ResultChecker.java 50 75
+Pass
+Pass
+
+> java ResultChecker.java 49 75
+Fail
+Pass
