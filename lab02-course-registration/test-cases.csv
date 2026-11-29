@@ -1,0 +1,36 @@
+﻿Test Case ID,Requirement ID,Title,Type,Priority,Preconditions,Test Steps,Test Data,Expected Result,Actual Result,Status
+TC-01,REQ-01,Add an open course,Positive,High,S1001 is logged in and has no registered courses.,"1. Open Course Registration.
+2. Select SE201 and click Add.
+3. Check the course list and seats.",SE201: open; 2 seats; current courses = 0.,Course added. SE201 appears once; course count becomes 1; available seats become 1.,,Not Run
+TC-02,REQ-01,Add the last available seat,Positive,High,S1001 is logged in and has no registered courses.,"1. Select SE201, which has one seat.
+2. Click Add.
+3. Check registration and seats.",SE201: open; 1 seat; current courses = 0.,Course added. Course count becomes 1; available seats become 0.,,Not Run
+TC-03,REQ-02,Reject a full course,Negative,High,S1001 is logged in and has no registered courses.,"1. Select the full course SE201.
+2. Click Add.
+3. Check the message and course list.",SE201: open; 0 seats; current courses = 0.,Course is full. SE201 is not added; course count stays 0; seats stay 0.,,Not Run
+TC-04,REQ-03,Allow the sixth course,Positive,High,"S1001 is logged in with C1, C2, C3, C4 and C5 already registered.","1. Confirm five registered courses.
+2. Add SE201.
+3. Check the new count.",SE201: open; 2 seats; current courses = 5.,Course added. Course count becomes exactly 6; SE201 appears once; seats become 1.,,Not Run
+TC-05,REQ-03,Reject the seventh course,Negative,High,S1001 is logged in with C1 through C6 already registered.,"1. Confirm six registered courses.
+2. Try to add SE201.
+3. Check that nothing was added.",SE201: open; 2 seats; current courses = 6.,Maximum 6 courses allowed. Course count stays 6; SE201 is absent; seats stay 2.,,Not Run
+TC-06,REQ-04,Reject a duplicate course,Negative,High,S1001 is logged in and SE201 is already registered once.,"1. Select SE201 again.
+2. Click Add.
+3. Count occurrences of SE201.",SE201: open; 2 remaining seats; current courses = 1.,Course already registered. SE201 still appears once; course count stays 1; seats stay 2.,,Not Run
+TC-07,REQ-05,Drop before the deadline,Positive,High,S1001 is logged in and SE201 is registered.,"1. Set the test clock to one second before the deadline.
+2. Select SE201 and click Drop.
+3. Check the list and seats.",Deadline: 2026-12-05 17:00:00; now: 16:59:59; SE201 has 2 remaining seats.,Course dropped. SE201 is removed; course count becomes 0; seats become 3.,,Not Run
+TC-08,REQ-05,Reject a drop after the deadline,Negative,High,S1001 is logged in and SE201 is registered.,"1. Set the test clock to one second after the deadline.
+2. Try to drop SE201.
+3. Check the list and seats.",Deadline: 2026-12-05 17:00:00; now: 17:00:01; SE201 has 2 remaining seats.,Drop deadline has passed. SE201 stays registered; course count stays 1; seats stay 2.,,Not Run
+TC-09,REQ-05,Reject a drop at the deadline,Negative,Medium,S1001 is logged in and SE201 is registered. Assumption: before means strictly earlier.,"1. Set the test clock exactly to the deadline.
+2. Try to drop SE201.
+3. Check that registration stays unchanged.",Deadline and now: 2026-12-05 17:00:00; SE201 has 2 remaining seats.,Drop deadline has passed. SE201 stays registered; course count stays 1; seats stay 2.,,Not Run
+TC-10,REQ-01,Reject a closed course,Negative,Medium,S1001 is logged in and has no registered courses. Assumption: a closed course cannot be added.,"1. Select the closed course SE201.
+2. Click Add.
+3. Check the list and remaining seats.",SE201: closed; 2 seats; current courses = 0.,Course is not open. SE201 is not added; course count stays 0; seats stay 2.,,Not Run
+TC-11,REQ-05,Reject a course not registered,Negative,Medium,S1001 is logged in and SE201 is not registered. Assumption: only an enrolled course can be dropped.,"1. Before the deadline, request Drop for SE201.
+2. Check the response and course list.",Deadline: 2026-12-05 17:00:00; now: 16:59:59; current courses = 0; seats = 2.,Course is not registered. Course count stays 0; seats stay 2.,,Not Run
+TC-12,REQ-01,Reject add without login,Negative,High,S1001 is logged out and has no registered courses.,"1. With no active login, request Add for SE201.
+2. Check that login is requested.
+3. Check the course list.",SE201: open; 2 seats; logged in = false.,Login required. No course is added; course count stays 0; seats stay 2.,,Not Run

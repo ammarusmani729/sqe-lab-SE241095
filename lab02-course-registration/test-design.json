@@ -1,0 +1,183 @@
+{
+  "source": "SQE_Lab_02.pdf, page 11; format on pages 5-10",
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "A logged-in student can add a course that is open and has seats available."
+    },
+    {
+      "id": "REQ-02",
+      "text": "The system shall not allow adding a course that is full."
+    },
+    {
+      "id": "REQ-03",
+      "text": "The system shall not allow a student to register for more than 6 courses in a semester."
+    },
+    {
+      "id": "REQ-04",
+      "text": "The system shall not allow adding the same course twice."
+    },
+    {
+      "id": "REQ-05",
+      "text": "A student can drop a registered course before the drop deadline."
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-01",
+      "requirement": "REQ-01",
+      "title": "Add an open course",
+      "type": "Positive",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and has no registered courses.",
+      "steps": "1. Open Course Registration.\n2. Select SE201 and click Add.\n3. Check the course list and seats.",
+      "data": "SE201: open; 2 seats; current courses = 0.",
+      "expected": "Course added. SE201 appears once; course count becomes 1; available seats become 1.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-02",
+      "requirement": "REQ-01",
+      "title": "Add the last available seat",
+      "type": "Positive",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and has no registered courses.",
+      "steps": "1. Select SE201, which has one seat.\n2. Click Add.\n3. Check registration and seats.",
+      "data": "SE201: open; 1 seat; current courses = 0.",
+      "expected": "Course added. Course count becomes 1; available seats become 0.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-03",
+      "requirement": "REQ-02",
+      "title": "Reject a full course",
+      "type": "Negative",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and has no registered courses.",
+      "steps": "1. Select the full course SE201.\n2. Click Add.\n3. Check the message and course list.",
+      "data": "SE201: open; 0 seats; current courses = 0.",
+      "expected": "Course is full. SE201 is not added; course count stays 0; seats stay 0.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-04",
+      "requirement": "REQ-03",
+      "title": "Allow the sixth course",
+      "type": "Positive",
+      "priority": "High",
+      "preconditions": "S1001 is logged in with C1, C2, C3, C4 and C5 already registered.",
+      "steps": "1. Confirm five registered courses.\n2. Add SE201.\n3. Check the new count.",
+      "data": "SE201: open; 2 seats; current courses = 5.",
+      "expected": "Course added. Course count becomes exactly 6; SE201 appears once; seats become 1.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-05",
+      "requirement": "REQ-03",
+      "title": "Reject the seventh course",
+      "type": "Negative",
+      "priority": "High",
+      "preconditions": "S1001 is logged in with C1 through C6 already registered.",
+      "steps": "1. Confirm six registered courses.\n2. Try to add SE201.\n3. Check that nothing was added.",
+      "data": "SE201: open; 2 seats; current courses = 6.",
+      "expected": "Maximum 6 courses allowed. Course count stays 6; SE201 is absent; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-06",
+      "requirement": "REQ-04",
+      "title": "Reject a duplicate course",
+      "type": "Negative",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and SE201 is already registered once.",
+      "steps": "1. Select SE201 again.\n2. Click Add.\n3. Count occurrences of SE201.",
+      "data": "SE201: open; 2 remaining seats; current courses = 1.",
+      "expected": "Course already registered. SE201 still appears once; course count stays 1; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-07",
+      "requirement": "REQ-05",
+      "title": "Drop before the deadline",
+      "type": "Positive",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and SE201 is registered.",
+      "steps": "1. Set the test clock to one second before the deadline.\n2. Select SE201 and click Drop.\n3. Check the list and seats.",
+      "data": "Deadline: 2026-12-05 17:00:00; now: 16:59:59; SE201 has 2 remaining seats.",
+      "expected": "Course dropped. SE201 is removed; course count becomes 0; seats become 3.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-08",
+      "requirement": "REQ-05",
+      "title": "Reject a drop after the deadline",
+      "type": "Negative",
+      "priority": "High",
+      "preconditions": "S1001 is logged in and SE201 is registered.",
+      "steps": "1. Set the test clock to one second after the deadline.\n2. Try to drop SE201.\n3. Check the list and seats.",
+      "data": "Deadline: 2026-12-05 17:00:00; now: 17:00:01; SE201 has 2 remaining seats.",
+      "expected": "Drop deadline has passed. SE201 stays registered; course count stays 1; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-09",
+      "requirement": "REQ-05",
+      "title": "Reject a drop at the deadline",
+      "type": "Negative",
+      "priority": "Medium",
+      "preconditions": "S1001 is logged in and SE201 is registered. Assumption: before means strictly earlier.",
+      "steps": "1. Set the test clock exactly to the deadline.\n2. Try to drop SE201.\n3. Check that registration stays unchanged.",
+      "data": "Deadline and now: 2026-12-05 17:00:00; SE201 has 2 remaining seats.",
+      "expected": "Drop deadline has passed. SE201 stays registered; course count stays 1; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-10",
+      "requirement": "REQ-01",
+      "title": "Reject a closed course",
+      "type": "Negative",
+      "priority": "Medium",
+      "preconditions": "S1001 is logged in and has no registered courses. Assumption: a closed course cannot be added.",
+      "steps": "1. Select the closed course SE201.\n2. Click Add.\n3. Check the list and remaining seats.",
+      "data": "SE201: closed; 2 seats; current courses = 0.",
+      "expected": "Course is not open. SE201 is not added; course count stays 0; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-11",
+      "requirement": "REQ-05",
+      "title": "Reject a course not registered",
+      "type": "Negative",
+      "priority": "Medium",
+      "preconditions": "S1001 is logged in and SE201 is not registered. Assumption: only an enrolled course can be dropped.",
+      "steps": "1. Before the deadline, request Drop for SE201.\n2. Check the response and course list.",
+      "data": "Deadline: 2026-12-05 17:00:00; now: 16:59:59; current courses = 0; seats = 2.",
+      "expected": "Course is not registered. Course count stays 0; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    },
+    {
+      "id": "TC-12",
+      "requirement": "REQ-01",
+      "title": "Reject add without login",
+      "type": "Negative",
+      "priority": "High",
+      "preconditions": "S1001 is logged out and has no registered courses.",
+      "steps": "1. With no active login, request Add for SE201.\n2. Check that login is requested.\n3. Check the course list.",
+      "data": "SE201: open; 2 seats; logged in = false.",
+      "expected": "Login required. No course is added; course count stays 0; seats stay 2.",
+      "actual": "",
+      "status": "Not Run"
+    }
+  ]
+}
