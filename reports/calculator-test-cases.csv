@@ -1,0 +1,6 @@
+TC ID,Feature,Input,Expected result,Actual result,Status
+TC-01,add(),"2 and 3",5,5,Pass
+TC-02,subtract(),"8 and 5",3,3,Pass
+TC-03,multiply(),"3 and 4",12,12,Pass
+TC-04,divide(),"12 and 3",4,4,Pass
+TC-05,divide(),"10 and 0",ArithmeticException,ArithmeticException,Pass

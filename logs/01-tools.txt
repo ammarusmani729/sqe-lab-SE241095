@@ -1,0 +1,37 @@
+Command: C:\Users\STARIZ.PK\AppData\Local\Programs\CodexLabTools\jdk-17.0.21.1+2\bin\java.EXE -version
+Working directory: D:\SQE Lab\Lab1
+Executed: 2026-11-29T15:50:28+05:00
+
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Microsoft-16059596 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Microsoft-16059596 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+
+Exit code: 0
+
+Command: C:\Users\STARIZ.PK\AppData\Local\Programs\CodexLabTools\jdk-17.0.21.1+2\bin\javac.EXE -version
+Working directory: D:\SQE Lab\Lab1
+Executed: 2026-11-29T15:50:28+05:00
+
+javac 17.0.21.1
+
+Exit code: 0
+
+Command: C:\Users\STARIZ.PK\AppData\Local\Programs\CodexLabTools\apache-maven-3.9.9\bin\mvn.CMD -version
+Working directory: D:\SQE Lab\Lab1
+Executed: 2026-11-29T15:50:31+05:00
+
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: C:\Users\STARIZ.PK\AppData\Local\Programs\CodexLabTools\apache-maven-3.9.9
+Java version: 17.0.21.1, vendor: Microsoft, runtime: C:\Users\STARIZ.PK\AppData\Local\Programs\CodexLabTools\jdk-17.0.21.1+2
+Default locale: en_US, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+Exit code: 0
+
+Command: "C:\Program Files\Git\cmd\git.EXE" --version
+Working directory: D:\SQE Lab\Lab1
+Executed: 2026-11-29T15:50:31+05:00
+
+git version 2.56.1.windows.1
+
+Exit code: 0

@@ -1,0 +1,5 @@
+target/
+*.class
+work/
+~$*
+.DS_Store
