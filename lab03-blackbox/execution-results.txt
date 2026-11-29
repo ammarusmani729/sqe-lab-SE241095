@@ -1,0 +1,38 @@
+Muhammad Ammar Usmani | SE241095 | Lab 03
+Author-written program; expected results were recorded before implementation.
+
+TC-01 input=-5
+Enter marks: Rejected
+Pass
+
+TC-02 input=50
+Enter marks: Accepted
+Pass
+
+TC-03 input=105
+Enter marks: Rejected
+Pass
+
+TC-04 input=-1
+Enter marks: Rejected
+Pass
+
+TC-05 input=0
+Enter marks: Accepted
+Pass
+
+TC-06 input=1
+Enter marks: Accepted
+Pass
+
+TC-07 input=99
+Enter marks: Accepted
+Pass
+
+TC-08 input=100
+Enter marks: Accepted
+Pass
+
+TC-09 input=101
+Enter marks: Rejected
+Pass

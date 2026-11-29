@@ -1,0 +1,10 @@
+﻿Test Case ID,Technique,Input,Expected Result,Actual Result,Status
+TC-01,EP: below range,-5,Rejected,Rejected,Pass
+TC-02,EP: valid range,50,Accepted,Accepted,Pass
+TC-03,EP: above range,105,Rejected,Rejected,Pass
+TC-04,BVA: min-1,-1,Rejected,Rejected,Pass
+TC-05,BVA: min,0,Accepted,Accepted,Pass
+TC-06,BVA: min+1,1,Accepted,Accepted,Pass
+TC-07,BVA: max-1,99,Accepted,Accepted,Pass
+TC-08,BVA: max,100,Accepted,Accepted,Pass
+TC-09,BVA: max+1,101,Rejected,Rejected,Pass
