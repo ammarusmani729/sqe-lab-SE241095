@@ -1,0 +1,8 @@
+BUG-05: Allowed discount of 50 percent was rejected.
+Input: one Book at Rs. 1000, quantity 1; applyDiscount(50).
+Expected: the operation succeeds and getTotal returns 500.0.
+Actual before correction: IllegalArgumentException; the valid-discount test reported an error.
+Cause: the temporary boundary condition used percent >= 50.
+Fix: change it to percent > 50. The other bound remains percent < 0.
+Retest: all 21 JUnit invocations passed.
+This was a controlled defect in the author-written implementation, not a claim about an instructor-supplied file.

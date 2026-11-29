@@ -1,0 +1,15 @@
+﻿Test Case ID,Requirement ID,Input or action,Expected result,JUnit method
+TC-01,"REQ-3, REQ-6",New empty cart,0 total; 0 quantity,emptyCart
+TC-02,"REQ-1, REQ-6","Pen at 100, quantity 2",200 total; 2 quantity,addOneItem
+TC-03,"REQ-1, REQ-6","Pen at 100, add 2 then 3",500 total; 5 quantity,sameNameIncreasesQuantity
+TC-04,"REQ-3, REQ-6",Pen 100 x 2 and Book 300 x 1,500 total; 3 quantity,distinctItemsContributeToTotal
+TC-05,REQ-2,Price 0 and -1,IllegalArgumentException; no added item,invalidPrice
+TC-06,REQ-2,Quantity 0 and -1,IllegalArgumentException; no added item,invalidQuantity
+TC-07,REQ-2,Empty item name,IllegalArgumentException; no added item,emptyName
+TC-08,REQ-4,"1000 total; discounts 0, 1, 25, 49, 50","1000, 990, 750, 510, 500",validDiscount
+TC-09,REQ-4,1000 total; discounts -1 and 51,IllegalArgumentException; total stays 1000,invalidDiscount
+TC-10,"REQ-3, REQ-4",500 subtotal; discount 20,400 total,discountOnMultipleItems
+TC-11,"REQ-5, REQ-6",Remove Pen with quantity 3,true; 0 total and 0 quantity,removeExisting
+TC-12,REQ-5,Remove Book when only Pen exists,false; cart unchanged,removeMissing
+TC-13,REQ-5,Remove the same Pen twice,true then false,removeTwice
+TC-14,REQ-6,Pen quantity 2 and Book quantity 4,Total item count is 6,countIsQuantityNotDistinctNames
